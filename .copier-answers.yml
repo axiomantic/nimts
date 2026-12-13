@@ -1,19 +1,22 @@
-_commit: v0.2.2
+_commit: v0.8.1
 _src_path: gh:axiomantic/polyform
 author_email: maintainers@axiomantic.org
 author_name: Axiomantic
+ci_gpu_runner: none
 description: Seamless TypeScript & WebAssembly bridge for Nim with Vite integration,
     sync/async loaders, and Future<->Promise bridge
 docs_engine: none
 enable_momus_review: true
 github_owner: axiomantic
 has_c_cpp: false
+has_embedded: false
 has_nim: true
 has_python: false
 has_typescript: true
 license: MIT
 momus_base_url: https://openrouter.ai/api/v1
 momus_model: ~anthropic/claude-sonnet-latest
+nimony_ci: true
 package_name: nimts
 project_name: nimts
 repo_name: nimts

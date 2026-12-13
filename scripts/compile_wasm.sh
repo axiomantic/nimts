@@ -3,7 +3,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd -P)"
 
 BACKEND="${NIMTS_BACKEND:-standalone}"
 POSITIONAL_ARGS=()
@@ -181,13 +181,14 @@ nim c -c -d:emscripten -d:useMalloc -d:release --opt:speed --cpu:wasm32 \
 
 echo "==> [Backend: Standalone] 2. Compiling builtins_wasm.c..."
 "${CLANG_BIN}" --target=wasm32-wasip1 --sysroot="${WASI_SYSROOT}" -O3 -flto -mbulk-memory \
+  -ffile-prefix-map="${ROOT_DIR}=/nimts" \
   -c "${ROOT_DIR}/c_src/builtins_wasm.c" -o "${NIMCACHE_DIR}/builtins_wasm.o"
 
 echo "==> [Backend: Standalone] 3. Compiling Nim C sources to wasm object files..."
 for f in "${NIMCACHE_DIR}"/*.c; do
   "${CLANG_BIN}" --target=wasm32-wasip1 --sysroot="${WASI_SYSROOT}" \
     -D_WASI_EMULATED_MMAN -D_WASI_EMULATED_SIGNAL \
-    -O3 -flto -mbulk-memory -I"${NIM_LIB}" \
+    -O3 -flto -mbulk-memory -ffile-prefix-map="${ROOT_DIR}=/nimts" -I"${NIM_LIB}" \
     -c -o "${f}.o" -- "${f}"
 done
 
