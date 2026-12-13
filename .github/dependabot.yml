@@ -12,6 +12,7 @@ updates:
   # npm ecosystem for TypeScript packages
   - package-ecosystem: "npm"
     directory: "/"
+    versioning-strategy: "increase-if-necessary"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
