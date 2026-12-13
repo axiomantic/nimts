@@ -53,3 +53,28 @@ Never weave a strand into the canonical trunk without passing both keys:
 * **Weave**: `vine weave && rhizo ack queue:<project>:tasks <task_id>`
 * **Post-Push CI Verification**: After weaving and pushing to remote when CI is running, if your coding harness supports native timers/schedules, set a periodic check (default: every 5m, max 12 checks / 1h) to verify CI completion (`gh run list` / `gh run view`) and cancel the timer once CI passes or fails.
 <!-- END GARDEN GUIDE -->
+
+---
+
+# nimts — Project & Toolchain Guide
+
+## Build & Test Commands
+
+The justfile is the canonical command surface. Don't memorize `nimble` invocations.
+
+| Task | Command | Notes |
+|---|---|---|
+| Setup | `just setup` | Installs project dependencies |
+| Run tests | `just test` | Runs Nim (`nimble test`), TypeScript (`vitest`), and Python (`pytest`) suites |
+| Fast unit tests | `just test-fast` | Bundles pure unit suites (`tests/unit/` or non-`*_integration.nim`) into one binary |
+| Lint | `just lint` | `nph --check .` + `nimble check` + `npm run lint` |
+| Auto-format | `just fmt` | `nph .` + `npm run fmt` |
+| Build release | `just build` | Compiles WASM and builds TypeScript bundle |
+
+## Conventions
+
+- **Bounded test suites:** every Nim test task routes through `runSuite` in `nimts.nimble`, which runs each compiled suite under GNU `timeout --kill-after=10 <secs>` (default 300s) with stdin from the null device. Never add raw `nim c -r` / `nim r` calls to test tasks. Give heavy suites an explicit budget (`runSuite(file, timeoutSec = 600)`). `NIMTS_TEST_TIMEOUT=<secs>` overrides the budget; `=0` is the only opt-out and is for local debugging only. Without GNU `timeout`/`gtimeout` (stock macOS, Windows) the runner falls back to the portable `scripts/bounded_run.nim` (compiled once into `nimcache/tools/`), so suites stay bounded with no extra installs; `NIMTS_FORCE_PORTABLE_TIMEOUT=1` forces that fallback.
+- **Fast bundled unit tests (`just test-fast` / `nimble testFast`):** place pure unit suites under `tests/unit/t*.nim` (or mark heavy integration suites as `tests/*_integration.nim`). `just test-fast` compiles matching unit suites into one binary under `nimcache/megatest.nim` with the same wall-clock timeout, while `just test` runs every suite individually.
+- **Cross-workspace compiler caching:** `config.nims` and `.envrc` apply `-ffile-prefix-map` (mapping the physical checkout root to `/nimts`) and configure `ccache` with `CCACHE_BASEDIR` and `CCACHE_NOHASHDIR=1`, while keeping `NIMCACHE` isolated per workspace (`nimcache/`). Set `CCACHE_DISABLE=1` or `POLYFORM_NO_CCACHE=1` to bypass `ccache`.
+- **Formatting authority:** `nph` is the only formatter (pinned to v0.7.0 in pre-commit, ci.yml, and Setup). Do not hand-format.
+- **The justfile is the canonical command surface:** `nimble` is an implementation detail. Add new dev workflows as `just` recipes, not as ad-hoc shell commands in README.

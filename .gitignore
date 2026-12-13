@@ -1,4 +1,26 @@
-# Polyform standard ignore patterns
+# Default: ignore all dotfiles and dotdirectories
+.*
+
+# Explicit dotfile opt-ins (tracked template standards)
+!.gitignore
+!.editorconfig
+!.envrc
+!.pre-commit-config.yaml
+!.copier-answers.yml
+!.github/
+!.momus.yaml
+!.codex/
+
+# Swarm ceremony and transient files
+garden.toml
+garden-swarm.json
+garden-prompts.md
+implementation_plan.md
+understanding.md
+audit_report.md
+adversarial_code_review_plan.md
+
+# Build caches & binaries
 nimcache/
 *.exe
 *.out
@@ -9,9 +31,6 @@ nimblecache/
 .nimble/
 htmldocs/
 site/
-.DS_Store
-.idea/
-.vscode/
 *.swp
 justfile.local
 
@@ -51,12 +70,6 @@ public/
 # Vine / Garden workspaces & ceremony files
 .vine/
 .vine.json
-.envrc
-audit_report.md
 design.md
 docs/addenda/audit_stage1_failure_modes.md
 docs/design/stage1_architecture_thesis.md
-garden-prompts.md
-garden-swarm.json
-implementation_plan.md
-understanding.md
