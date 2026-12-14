@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Polyform Template Upgrade (`v0.8.1` → `v0.9.0`)**: Consolidated dependency version updates exclusively on Renovate (`.github/renovate.json` with `rangeStrategy: "update-lockfile"` and `**/*.nimble` rules), replaced `.github/workflows/dependabot-verify.yml` with `.github/workflows/renovate-verify.yml`, and removed `.github/dependabot.yml`.
 - **Polyform Template Upgrade (`v0.2.2` → `v0.8.1`)**: Synchronized repository scaffolding with Polyform `v0.8.1`, adding project-local `nimcache/` isolation (`nim.cfg`, `tests/config.nims`), cross-workspace `ccache` & `-ffile-prefix-map` support (`config.nims`, `.envrc`, `scripts/compile_wasm.sh`), bounded Nim test execution with portable fallback (`nimts.nimble`, `scripts/bounded_run.nim`), repository security ruleset and audit automation (`.github/rulesets/main-protection.json`, `scripts/protect_repo.py`), and onboarding/upgrade lifecycle tooling (`scripts/onboard.py`, `just finish-onboarding`, `just test-fast`, `just check-nimony`, `just clean-cache`).
 
 ---
